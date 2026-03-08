@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>XNET</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+text-align:center;
+background:url("fondo-xnet.webp") center/cover no-repeat fixed;
+}
+
+.overlay{
+background:rgba(0,0,0,0.65);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.logo{
+width:150px;
+border-radius:50%;
+border:6px solid white;
+box-shadow:0 0 20px black;
+margin-bottom:15px;
+}
+
+h1{
+font-size:60px;
+margin:10px 0;
+}
+
+.modos{
+font-size:20px;
+opacity:0.9;
+margin-bottom:30px;
+}
+
+.botones{
+display:flex;
+gap:15px;
+margin-bottom:40px;
+}
+
+button{
+background:#00f59e;
+border:none;
+padding:12px 28px;
+border-radius:8px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+transition:0.25s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 10px #00f59e;
+}
+
+.tienda{
+background:#ffaa00;
+}
+
+.tienda:hover{
+box-shadow:0 0 10px #ffaa00;
+}
+
+.server{
+margin-top:20px;
+}
+
+.copymsg{
+position:fixed;
+bottom:30px;
+left:50%;
+transform:translateX(-50%) scale(0.8);
+background:#00f59e;
+color:black;
+padding:10px 20px;
+border-radius:6px;
+font-weight:bold;
+opacity:0;
+transition:0.3s;
+}
+
+.copymsg.show{
+opacity:1;
+transform:translateX(-50%) scale(1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<img src="xnet-logo.png" class="logo">
+
+<h1>XNET</h1>
+
+<div class="modos">
+OneBlock • Survival • SkyWars • Bedwars
+</div>
+
+<div class="botones">
+
+<button onclick="copiarIP()">Conectarse</button>
+
+<button onclick="discord()">Discord</button>
+
+<button class="tienda" onclick="tienda()">Tienda</button>
+
+</div>
+
+<div class="server">
+<h2>Servidor Minecraft</h2>
+<p>Únete al mejor servidor con modos épicos.</p>
+</div>
+
+</div>
+
+<div id="copymsg" class="copymsg">
+IP copiada ✔
+</div>
+
+<script>
+
+function copiarIP(){
+
+navigator.clipboard.writeText("xnetgg.aternos.me:52108");
+
+let msg=document.getElementById("copymsg");
+
+msg.classList.add("show");
+
+setTimeout(()=>{
+msg.classList.remove("show");
+},2000);
+
+}
+
+function discord(){
+window.open("https://discord.gg/J6BYct6xuw");
+}
+
+function tienda(){
+window.location.href="tienda.html";
+}
+
+</script>
+
+</body>
+</html>

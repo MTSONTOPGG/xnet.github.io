@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tienda XNET</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:url("fondo-xnet.webp") center/cover no-repeat fixed;
+color:white;
+text-align:center;
+}
+
+.overlay{
+background:rgba(0,0,0,0.75);
+min-height:100vh;
+padding:60px 20px;
+}
+
+h1{
+font-size:50px;
+}
+
+.rangos{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin-top:40px;
+}
+
+.card{
+background:#111;
+padding:25px;
+width:220px;
+border-radius:12px;
+box-shadow:0 0 15px black;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.08);
+box-shadow:0 0 15px #00f59e;
+}
+
+.precio{
+font-size:28px;
+color:#00f59e;
+margin:10px 0;
+}
+
+button{
+background:#00f59e;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.volver{
+margin-top:40px;
+background:#ffaa00;
+}
+
+/* PANEL */
+
+.panel{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:flex;
+align-items:center;
+justify-content:center;
+opacity:0;
+pointer-events:none;
+transition:0.3s;
+}
+
+.panel.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.panel-box{
+background:#111;
+padding:35px;
+border-radius:12px;
+width:420px;
+box-shadow:0 0 20px black;
+}
+
+.panel-box h2{
+margin-top:0;
+}
+
+.discord-btn{
+background:#5865F2;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>Tienda XNET</h1>
+<p>Compra rangos para apoyar el servidor</p>
+
+<div class="rangos">
+
+<div class="card">
+<h2>VIP</h2>
+<div class="precio">$4.99</div>
+<button onclick="comprar()">Comprar</button>
+</div>
+
+<div class="card">
+<h2>PREMIUM</h2>
+<div class="precio">$9.99</div>
+<button onclick="comprar()">Comprar</button>
+</div>
+
+<div class="card">
+<h2>ULTRA</h2>
+<div class="precio">$14.99</div>
+<button onclick="comprar()">Comprar</button>
+</div>
+
+<div class="card">
+<h2>WARRIOR</h2>
+<div class="precio">$19.99</div>
+<button onclick="comprar()">Comprar</button>
+</div>
+
+<div class="card">
+<h2>64BITS</h2>
+<div class="precio">$24.99</div>
+<button onclick="comprar()">Comprar</button>
+</div>
+
+</div>
+
+<button class="volver" onclick="volver()">⬅ Volver a XNET</button>
+
+</div>
+
+<!-- PANEL INSTRUCCIONES -->
+
+<div id="panel" class="panel">
+
+<div class="panel-box">
+
+<h2>¿Cómo abrir ticket?</h2>
+
+<p>
+Cuando entres al Discord verás varios canales.<br><br>
+
+Busca el canal:<br><br>
+
+<strong>┊꒰🏷꒱┊𝘛𝘪𝘤𝘬𝘦𝘵𝘴</strong><br><br>
+
+Ahí podrás crear un ticket presionando el botón del bot
+y enviar el comprobante de tu compra.
+</p>
+
+<button class="discord-btn" onclick="irDiscord()">Ir a Discord</button>
+
+<button onclick="cerrar()">Cerrar</button>
+
+</div>
+
+</div>
+
+<script>
+
+function comprar(){
+document.getElementById("panel").classList.add("show");
+}
+
+function cerrar(){
+document.getElementById("panel").classList.remove("show");
+}
+
+function irDiscord(){
+window.open("https://discord.gg/J6BYct6xuw");
+}
+
+function volver(){
+window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>
